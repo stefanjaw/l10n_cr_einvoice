@@ -1,236 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
 <odoo>
-<template id="l10n_cr_einvoice.report_invoice_document_with_payments_inherit" inherit_id="account.report_invoice_with_payments">
-    
-    <xpath expr="." position="inside">
-        <p>Comentado por Upgrade</p>
-    </xpath>
-<!--  Comented por Upgrade <xpath expr="/t/t/div/h2" position="before">
-      <t t-if="o.fe_current_country_company_code == 'CR'" >
-            <t t-set="address" position="replace"/>
-            <table class="table table-borderless mt-4 mb-4">
-            <tbody>
-            <tr>
-            <td><strong>Cliente:</strong></td>
-            <td><span t-field="o.partner_id.name"/></td>
-            <td><strong>Identificación:</strong></td>
-            <td><span t-field="o.partner_id.vat"/></td>
-            </tr>
-            <tr>
-            <td><strong>Correo electrónico:</strong></td>
-            <td><span t-field="o.partner_id.email"/></td>
-            <td><strong>Teléfono:</strong></td>
-            <td><span t-field="o.partner_id.phone"/></td>
-            </tr>
-            <tr>
-            <td><strong>Dirección:</strong></td>
-            <td colspan = "3">
-            <span t-field="o.partner_id.state_id"/> 
-            <span t-field="o.partner_id.canton_id"/>
-            <span t-field="o.partner_id.distrito_id"/>
-            <span t-field="o.partner_id.barrio_id"/>
-            <span t-field="o.partner_id.street"/>
-            </td>
-            </tr>
-            </tbody>
-            </table>
-      </t>
-  </xpath> -->
+    <template id="report_invoice_document_with_payments_inherit" inherit_id="account.report_invoice_document">
 
-<!-- Comentado por upgrade  <xpath expr="/t/t/div/h2"
-      position="after">
-      <div class="row" t-if="o.fe_current_country_company_code == 'CR'" >
-        <div class="col-12">
-          <span>
-            <strong>Clave:</strong>
-          </span>
-          <span t-field="o.fe_clave" />
-        </div>
-      </div>
-    </xpath> -->
-    
-    
-<!--     <table class="table table-sm o_main_table" name="invoice_line_table" position="before">
-            <t t-if="o.currency_id.name == 'USD' "> 
-                 <strong>Tipo Cambio: </strong><span t-esc="'%.2f'%(o.amount_total_signed/o.amount_total)"/>
+        <!-- 1. Datos del cliente CR antes del bloque de información -->
+        <xpath expr="//div[@id='informations']" position="before">
+            <t t-if="o.fe_current_country_company_code == 'CR'">
+                <table class="table table-borderless mt-4 mb-4">
+                    <tbody>
+                        <tr>
+                            <td><strong>Cliente:</strong></td>
+                            <td><span t-field="o.partner_id.name"/></td>
+                            <td><strong>Identificación:</strong></td>
+                            <td><span t-field="o.partner_id.vat"/></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Correo electrónico:</strong></td>
+                            <td><span t-field="o.partner_id.email"/></td>
+                            <td><strong>Teléfono:</strong></td>
+                            <td><span t-field="o.partner_id.phone"/></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Dirección:</strong></td>
+                            <td colspan="3">
+                                <span t-field="o.partner_id.state_id"/>
+                                <span t-field="o.partner_id.canton_id"/>
+                                <span t-field="o.partner_id.distrito_id"/>
+                                <span t-field="o.partner_id.barrio_id"/>
+                                <span t-field="o.partner_id.street"/>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
             </t>
-    </table> -->
+        </xpath>
 
-<!--   cambiado por Upgrade <xpath expr="/t/t/div/table/thead/tr/th[1]" position="after">
-    <th>
-      <span>Código Cabys</span>
-    </th>
-  </xpath> -->
-    
-<!--   comentado por Upgrade  <xpath expr="/t/t/div/table/tbody/t[3]/tr/t[1]/td[1]" position="after">
-      <td>
-        <span t-field="line.product_id.cabys_code_id.code"/>
-      </td>
-    </xpath>
-    <xpath expr="/t/t/div/table/tbody/t[3]/t[3]/tr/td" position="attributes">
-      <attribute name="colspan">100</attribute>
-    </xpath> -->
-   
-<!--  COmentado por Upgrade   <xpath expr="/t/t/div/div[3]/div"
-           position="replace">
-      <div class="row">
-        <div class="col-6">
-          <table class="table table-sm"
-                 style="page-break-inside: avoid;" t-if="o.fe_current_country_company_code == 'CR'">
-            <tr class=""
-                style="">
-              <td>Servicios gravados</td>
-              <td class="text-right">
-                <span t-field="o.fe_total_servicio_gravados" />
-              </td>
-            </tr>
-            <tr class=""
-                style="">
-              <td>Servicios exentos</td>
-              <td class="text-right">
-                <span t-field="o.fe_total_servicio_exentos" />
-              </td>
-            </tr>
-            <tr class=""
-                style="">
-              <td>Mercancias gravadas</td>
-              <td class="text-right">
-                <span t-field="o.fe_total_mercancias_gravadas" />
-              </td>
-            </tr>
-            <tr class=""
-                style="">
-              <td>Mercancias exentas</td>
-              <td class="text-right">
-                <span t-field="o.fe_total_mercancias_exentas" />
-              </td>
-            </tr>
-            <tr class=""
-                style="">
-              <td>Servicios exonerados</td>
-              <td class="text-right">
-                <span t-field="o.TotalServExonerado" />
-              </td>
-            </tr>
-            <tr class=""
-                style="">
-              <td>Mercancias exonerados</td>
-              <td class="text-right">
-                <span t-field="o.TotalMercExonerada" />
-              </td>
-            </tr>
-          </table>
-        </div>
-        <div class="col-6">
-          <table class="table table-sm"
-                 style="page-break-inside: avoid;">
-            <tr class=""
-                style="" t-if="o.fe_current_country_company_code == 'CR'" >
-              <td>Tolal exonerado</td>
-              <td class="text-right">
-                <span t-field="o.TotalExonerado" />
-              </td>
-            </tr>
-            <tr class=""
-                style="" t-if="o.fe_current_country_company_code == 'CR'" >
-              <td>Tolal gravado</td>
-              <td class="text-right">
-                <span t-field="o.fe_total_gravado" />
-              </td>
-            </tr>
-            <tr class=""
-                style="" t-if="o.fe_current_country_company_code == 'CR'">
-              <td>Total exento</td>
-              <td class="text-right">
-                <span t-field="o.fe_total_exento" />
-              </td>
-            </tr>
-            <tr class=""
-                style="">
-              <td>
-                <strong>Subtotal</strong>
-              </td>
-              <td class="text-right">
-                <span t-field="o.amount_untaxed" />
-              </td>
-            </tr>
-            <tr class="border-black o_subtotal"
-                style="" t-if="o.fe_current_country_company_code == 'CR'">
-              <td>Descuento</td>
-              <td class="text-right">
-                <span t-field="o.fe_total_descuento" />
-              </td>
-            </tr>
-            <t t-foreach="o.amount_by_group"
-               t-as="amount_by_group">
-              <tr style="">
-                <t t-if="len(o.line_ids.filtered(lambda line: line.tax_line_id)) in [0, 1] and o.amount_untaxed == amount_by_group[2]">
-                  <td>
-                    <span class="text-nowrap"
-                          t-esc="amount_by_group[0]" />
-                  </td>
-                  <td class="text-right o_price_total">
-                    <span class="text-nowrap"
-                          t-esc="amount_by_group[3]" />
-                  </td>
-                </t>
-                <t t-else="">
-                  <td>
-                    <span t-esc="amount_by_group[0]" />
-                    <span class="text-nowrap"> on
-                    <t t-esc="amount_by_group[4]" />
-                  </span>
-                </td>
-                <td class="text-right o_price_total">
-                  <span class="text-nowrap"
-                        t-esc="amount_by_group[3]" />
-                </td>
-              </t>
-            </tr>
-          </t>
-          <tr class="border-black o_total">
-            <td>
-              <strong>Total</strong>
+        <!-- 2. Clave numérica de Hacienda -->
+        <xpath expr="//div[@id='informations']" position="after">
+            <div class="row mb-2" t-if="o.fe_current_country_company_code == 'CR' and o.fe_clave">
+                <div class="col-12">
+                    <strong>Clave: </strong>
+                    <span t-field="o.fe_clave"/>
+                </div>
+            </div>
+        </xpath>
+
+        <!-- 3. Tipo de cambio antes de la tabla de líneas -->
+        <xpath expr="//table[@name='invoice_line_table']" position="before">
+            <div class="mb-2" t-if="o.currency_id.name == 'USD' and o.amount_total">
+                <strong>Tipo Cambio: </strong>
+                <span t-esc="'%.2f' % (abs(o.amount_total_signed) / o.amount_total)"/>
+            </div>
+        </xpath>
+
+        <!-- 4. Columna Código Cabys en cabecera y líneas -->
+        <xpath expr="//table[@name='invoice_line_table']/thead/tr/th[@name='th_description']" position="after">
+            <th name="th_cabys" class="text-start">
+                <span>Código Cabys</span>
+            </th>
+        </xpath>
+
+        <xpath expr="//table[@name='invoice_line_table']/tbody//td[@name='account_invoice_line_name']" position="after">
+            <td name="td_cabys">
+                <span t-field="line.product_id.cabys_code_id.code"/>
             </td>
-            <td class="text-right">
-              <span class="text-nowrap"
-                    t-field="o.amount_total" />
-            </td>
-          </tr>
-        </table>
-      </div>
-    </div>
-  </xpath> -->
+        </xpath>
 
-<!--  Comentado por Upgrade <xpath expr="/t/t/div/div[3]/div" position="after">
+        <!-- 5. Desglose CR debajo de la tabla de líneas (conservando tax_totals estándar de Odoo 19) -->
+        <xpath expr="//table[@name='invoice_line_table']" position="after">
+            <div class="row mt-3 mb-3" t-if="o.fe_current_country_company_code == 'CR'">
+                <div class="col-6">
+                    <table class="table table-sm" style="page-break-inside: avoid;">
+                        <tr>
+                            <td>Servicios gravados</td>
+                            <td class="text-end"><span t-field="o.fe_total_servicio_gravados"/></td>
+                        </tr>
+                        <tr>
+                            <td>Servicios exentos</td>
+                            <td class="text-end"><span t-field="o.fe_total_servicio_exentos"/></td>
+                        </tr>
+                        <tr>
+                            <td>Mercancías gravadas</td>
+                            <td class="text-end"><span t-field="o.fe_total_mercancias_gravadas"/></td>
+                        </tr>
+                        <tr>
+                            <td>Mercancías exentas</td>
+                            <td class="text-end"><span t-field="o.fe_total_mercancias_exentas"/></td>
+                        </tr>
+                        <tr>
+                            <td>Servicios exonerados</td>
+                            <td class="text-end"><span t-field="o.TotalServExonerado"/></td>
+                        </tr>
+                        <tr>
+                            <td>Mercancías exoneradas</td>
+                            <td class="text-end"><span t-field="o.TotalMercExonerada"/></td>
+                        </tr>
+                    </table>
+                </div>
+                <div class="col-6">
+                    <table class="table table-sm" style="page-break-inside: avoid;">
+                        <tr>
+                            <td>Total exonerado</td>
+                            <td class="text-end"><span t-field="o.TotalExonerado"/></td>
+                        </tr>
+                        <tr>
+                            <td>Total gravado</td>
+                            <td class="text-end"><span t-field="o.fe_total_gravado"/></td>
+                        </tr>
+                        <tr>
+                            <td>Total exento</td>
+                            <td class="text-end"><span t-field="o.fe_total_exento"/></td>
+                        </tr>
+                        <tr>
+                            <td>Descuento</td>
+                            <td class="text-end"><span t-field="o.fe_total_descuento"/></td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </xpath>
 
-      <div class="row" t-if="o.fe_current_country_company_code == 'CR'">
-        <div class="col-12" t-if="o.fiscal_position_id">
-          <div>
-            <p><strong>Detalle de la Exoneración</strong></p>
-            <span>Tipo del Documento: </span>
-            <span t-field="o.fiscal_position_id.fiscal_position_type"/>
-            <span>, Número de Exoneración: </span>
-            <span t-field="o.fiscal_position_id.document_number"/>
-          </div>
+        <!-- 6. Detalle de exoneración después del bloque de totales -->
+        <xpath expr="//div[@id='right-elements']/.." position="after">
+            <div class="row mt-2" t-if="o.fe_current_country_company_code == 'CR' and o.fiscal_position_id">
+                <div class="col-12">
+                    <div>
+                        <p><strong>Detalle de la Exoneración</strong></p>
+                        <span>Tipo del Documento: </span>
+                        <span t-field="o.fiscal_position_id.fiscal_position_type"/>
+                        <span>, Número de Exoneración: </span>
+                        <span t-field="o.fiscal_position_id.document_number"/>
+                    </div>
+                    <t t-foreach="o.fiscal_position_id.tax_ids" t-as="fp_tax">
+                        <div>
+                            <span t-field="fp_tax.tax_dest_id.codigo_impuesto"/>
+                            <span>, </span>
+                            <span t-field="fp_tax.tax_dest_id.tarifa_impuesto"/>
+                        </div>
+                    </t>
+                    <div>
+                        <span>Emitido por: </span>
+                        <span t-field="o.fiscal_position_id.institution_name"/>
+                        <span>, Fecha: </span>
+                        <span t-field="o.fiscal_position_id.issued_date"/>
+                    </div>
+                </div>
+            </div>
+            <br/>
+        </xpath>
 
-          <div>
-            <span t-field="o.fiscal_position_id.tax_ids.tax_dest_id.codigo_impuesto"/>
-            <span>, </span>
-            <span t-field="o.fiscal_position_id.tax_ids.tax_dest_id.tarifa_impuesto"/>
-          </div>
-
-          <div>
-            <span>Emitido por: </span>
-            <span t-field="o.fiscal_position_id.institution_name"/>
-            <span>, Fecha: </span>
-            <span t-field="o.fiscal_position_id.issued_date"/>
-          </div>
-
-        </div>
-
-      </div>
-      <br/>
-    </xpath> -->
-
-</template>
+    </template>
 </odoo>

@@ -18,7 +18,7 @@ class AccountMoveReversal(models.TransientModel):
             ('06', '06-SINPE MOVIL'),
             ('07', '07-Plataforma digital'),
             ('99', '99-Otros'),
-    ], string="Tipo de pago", track_visibility='onchange',required=False,) 
+    ], string="Tipo de pago", tracking=True,required=False,) 
     
     payment_term_id = fields.Many2one('account.payment.term', string='Payment Terms',)
 
@@ -26,7 +26,7 @@ class AccountMoveReversal(models.TransientModel):
                ('1', '1-Normal'),
                ('2', '2-Contingencia'),
                ('3', '3-Sin Internet'),
-    ], string="Situación del comprobante", track_visibility='onchange',required=False,)
+    ], string="Situación del comprobante", tracking=True,required=False,)
     
     fe_activity_code_id = fields.Many2one(
         string="Actividad económica",
@@ -72,7 +72,7 @@ class AccountMoveReversal(models.TransientModel):
             ('11', '11-Proveedor No Domiciliado'),   
             ('12', '12-Crédito por exoneración posterior a la facturación'),   
             ('99', '99-Otros'),
-    ], string="Codigo de Referencia", track_visibility='onchange')
+    ], string="Codigo de Referencia", tracking=True)
     
     fe_current_country_company_code = fields.Char(string="Codigo pais de la compañia actual",compute="_get_country_code")
     

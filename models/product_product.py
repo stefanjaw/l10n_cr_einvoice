@@ -14,7 +14,7 @@ class productProduct(models.Model):
         ('03', 'Reference Code Assigned by the Industry'),
         ('04', 'Code used Internally'),
         ('99', 'Other'),
-    ], string="Type of the Comercial Code", track_visibility='onchange',
+    ], string="Type of the Comercial Code", tracking=True,
     compute="_compute_fe_codigo_comercial_tipo",inverse="_set_fe_codigo_comercial_tipo")
 
     fe_codigo_comercial_codigo = fields.Char(size = 20, string="Commercial Code",compute='_compute_fe_codigo_comercial_codigo',

@@ -21,7 +21,7 @@ class AccountPayment(models.Model):
         ('14', "14-Arrendamiento Operativo"),
         ('15', "15-Arrendamiento Financiero"),
         ('99', "99-Otros (se debe indicar la condición de la venta en la representación gráfica)"),
-    ], string="Condición de la Venta", track_visibility='onchange')
+    ], string="Condición de la Venta", tracking=True)
     payment_term_hacienda = fields.Char(string="Plazo Credito Hacienda",size=10)
     account_invoice_refund_ids = fields.One2many(
         string="account_invoice_refund_ids",

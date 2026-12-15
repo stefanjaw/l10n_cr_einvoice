@@ -23,14 +23,14 @@ class AccountMove(models.Model):
         ('06', '06-SINPE MOVIL'),
         ('07', '07-Plataforma digital'),
         ('99', '99-Otros'),
-    ], string="Tipo de pago", track_visibility='onchange',required=False,
+    ], string="Tipo de pago", tracking=True,required=False,
     states={'posted': [('readonly', True)]})  #Cambio de True a False, se debe colocar True pero en la vista Invoice
     
     fe_receipt_status = fields.Selection([
            ('1', '1-Normal'),
            ('2', '2-Contingencia'),
            ('3', '3-Sin Internet'),
-    ], string="Situación del comprobante", track_visibility='onchange',required=False, 
+    ], string="Situación del comprobante", tracking=True,required=False, 
     states={'posted': [('readonly', True)]}) #Cambio de True a False, se debe colocar True pero en la vista Invoice
     
     fe_doc_type = fields.Selection([
@@ -61,7 +61,7 @@ class AccountMove(models.Model):
         ('11', '11-Proveedor No Domiciliado'),
         ('12', '12-Crédito por exoneración posterior a la facturación'),
         ('99', '99-Otros'),
-    ], string="Codigo de Referencia", track_visibility='onchange',
+    ], string="Codigo de Referencia", tracking=True,
     states={'posted': [('readonly', True)]})
     
     fe_informacion_referencia_fecha = fields.Datetime(string="Fecha Informacion Referencia")
@@ -90,14 +90,14 @@ class AccountMove(models.Model):
     fe_xml_supplier_name = fields.Char(string="Nombre XML", )
     fe_xml_supplier_xslt = fields.Html(string="Representacion Grafica", )
 
-    fe_xml_supplier_hacienda = fields.Binary(string="Factura XML", )# 1569524732
-    fe_xml_supplier_hacienda_name = fields.Char(string="Nombre XML", )
+    fe_xml_supplier_hacienda = fields.Binary(string="Factura XML Hacienda", )# 1569524732
+    fe_xml_supplier_hacienda_name = fields.Char(string="Nombre XML Hacienda", )
 
     fe_msg_type = fields.Selection([ # 1570035130
             ('1', '1-Accept'),
             ('2', '2-Partially Accept'),
             ('3', '3-Reject'),
-        ], string="Mensaje", track_visibility="onchange",
+        ], string="Mensaje", tracking=True,
     states={'posted': [('readonly', True)]})
 
     fe_detail_msg = fields.Text(string="Detalle Mensaje", size=80, copy=False,

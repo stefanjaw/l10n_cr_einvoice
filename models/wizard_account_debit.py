@@ -21,7 +21,7 @@ class accountMoveDebit(models.TransientModel):
         ('11', 'Proveedor No Domiciliado'),   
         ('12', 'Crédito por exoneración posterior a la facturación'),   
         ('99', 'Otros'),
-    ], string="Codigo de Referencia", track_visibility='onchange',)
+    ], string="Codigo de Referencia", tracking=True,)
     
     def add_note(self):
 

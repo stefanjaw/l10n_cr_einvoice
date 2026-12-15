@@ -16,7 +16,7 @@ class ProductTemplate(models.Model):
         ('03', 'Reference Code Assigned by the Industry'),
         ('04', 'Code used Internally'),
         ('99', 'Other'),
-    ], string="Type of the Comercial Code", track_visibility='onchange')
+    ], string="Type of the Comercial Code", tracking=True)
 
     fe_codigo_comercial_codigo = fields.Char(size = 20, string="Commercial Code" )
 

@@ -73,7 +73,7 @@ class ElectronicDoc(models.Model):
             ('1', 'Aceptado'),
             ('2', 'Aceptación parcial'),
             ('3', 'Rechazado'),
-        ], string="Mensaje", track_visibility="onchange",)
+        ], string="Mensaje", tracking=True,)
 
     fe_detail_msg = fields.Text(string="Detalle Mensaje", size=80, copy=False,)# 1570035143
     
@@ -98,12 +98,12 @@ class ElectronicDoc(models.Model):
             ('03', 'Bienes de Capital'),
             ('04', 'Gasto corriente no genera crédito'),
             ('05', 'Proporcionalidad'),
-        ], string="Condición Impuesto", track_visibility="onchange",)
+        ], string="Condición Impuesto", tracking=True,)
     
     fe_monto_total_impuesto_acreditar = fields.Float(string="Monto Total Impuesto Acreditar",compute = '_compute_impuesto_acreditar' )
     fe_monto_total_gasto_aplicable = fields.Float(string="Monto Total De Gasto Aplicable",compute = '_compute_gasto_aplicable' )
     fe_actividad_economica = fields.Many2one('activity.code',string='Actividad Económica')
-    line_ids = fields.One2many('electronic.doc.line', 'electronic_doc_id', string='Lineas', copy=True,ondelete="cascade",)
+    line_ids = fields.One2many('electronic.doc.line', 'electronic_doc_id', string='Lineas', copy=True,)
     currency_id = fields.Many2one('res.currency', string='Moneda')
     currency_exchange = fields.Float(string="Tipo de Cambio")
     display_name = fields.Char(
