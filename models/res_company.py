@@ -24,6 +24,7 @@ class ResCompany(models.Model):
 
     fe_identification_type = fields.Selection(related="partner_id.fe_identification_type", store=True )
     fe_comercial_name = fields.Char(related="partner_id.fe_comercial_name",store=True)
+    company_registry = fields.Char(string="Company ID")
     fe_fax_number = fields.Char(related="partner_id.fe_fax_number",store=True)
 
     canton_id = fields.Many2one(related="partner_id.canton_id",store=True)

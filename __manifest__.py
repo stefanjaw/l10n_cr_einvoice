@@ -22,7 +22,7 @@
 
     # always loaded
     'data': [
-        'security/ir.model.access.csv',
+        'security/ir.access.csv',
         'views/account_move_views.xml',
         'views/confirm_alert_views.xml',
         'views/confirm_message_views.xml',
@@ -45,7 +45,6 @@
         'views/account_fisical_position.xml',
         'views/wizard_agregar_contabilidad_views.xml',
         'views/wizard_account_debit_views.xml',
-        'data/rules.xml',
         'data/cabys.code.csv',
         'data/ir.sequence.csv',
     ],

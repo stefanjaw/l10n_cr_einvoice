@@ -154,7 +154,7 @@
              <field name="fe_xml_supplier_xslt" invisible="1"/>
           </field>
             
-          <xpath expr="//field[@name='invoice_line_ids']/list/field[@name='name']" position="after">
+          <xpath expr="//field[@name='invoice_line_ids']/list/column[@name='product_and_description']" position="after">
            <field name="product_type" optional="show"/>
            <field name="cabys_code" string="Cabys" optional="show"/>
            <field name="fe_tipo_transaccion" optional="hide"/>
