@@ -9,12 +9,11 @@
       <field name="inherit_id" ref="base.view_company_form"/>
       <field name="arch" type="xml">
           
-        <field name="invoice_is_electronic" position="before">
+        <xpath expr="//label[@for='vat']" position="before">
+          <field name="fe_current_country_company_code" invisible="1"/>
           <field name="invoice_is_electronic"
               invisible="fe_current_country_company_code != 'CR'" />
-              <!-- attrs="{'invisible':  [('fe_current_country_company_code', '!=', 'CR')]}"/> -->
-            
-        </field>
+        </xpath>
         
         <xpath expr="//page" position="after">
           <field name="fe_current_country_company_code" invisible="1"/>
