@@ -358,7 +358,7 @@ class ElectronicDoc(models.Model):
 
     def _get_namespace(self, xml):
         name = ""
-        form = re.match('\{.*\}', xml.tag)
+        form = re.match(r'\{.*\}', xml.tag)
         if form:
             name = form.group(0).split('}')[0].strip('{')
         return {'xmlns': name}
