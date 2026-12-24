@@ -9,7 +9,7 @@
       <field name="inherit_id" ref="base.view_company_form"/>
       <field name="arch" type="xml">
           
-        <field name="vat" position="before">
+        <field name="invoice_is_electronic" position="before">
           <field name="invoice_is_electronic"
               invisible="fe_current_country_company_code != 'CR'" />
               <!-- attrs="{'invisible':  [('fe_current_country_company_code', '!=', 'CR')]}"/> -->
