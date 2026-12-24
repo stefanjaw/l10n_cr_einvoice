@@ -9,7 +9,7 @@
       <field name="inherit_id" ref="base.view_company_form"/>
       <field name="arch" type="xml">
           
-        <xpath expr="//label[@for='vat']" position="before">
+        <xpath expr="//field[@name='currency_id']" position="before">
           <field name="fe_current_country_company_code" invisible="1"/>
           <field name="invoice_is_electronic"
               invisible="fe_current_country_company_code != 'CR'" />
